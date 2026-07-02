@@ -1,0 +1,1647 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Waterglass Su Arıtma Sistemleri - Etimesgut, Ankara. Ev ve iş yerleri için profesyonel su arıtma çözümleri. Temiz, sağlıklı suya ulaşın.">
+  <title>Waterglass — Su Arıtma Sistemleri | Etimesgut, Ankara</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <style>
+    /* =============================================
+       CSS CUSTOM PROPERTIES — DESIGN TOKENS
+       ============================================= */
+    :root {
+      --deep-water: #0A1F2E;
+      --pure-drop: #F5FAFE;
+      --ocean-depth: #0E4B6E;
+      --clear-stream: #2BA5C9;
+      --light-ripple: #69C7E8;
+      --mist: #E8F4F8;
+      --mineral-gold: #C9A96E;
+      --text-primary: #1A2330;
+      --text-secondary: #4A5568;
+      --text-on-dark: #E2E8F0;
+      --text-muted-on-dark: #94A3B8;
+
+      --font-display: 'DM Serif Display', Georgia, 'Times New Roman', serif;
+      --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-mono: 'JetBrains Mono', 'Courier New', monospace;
+
+      --radius-sm: 6px;
+      --radius-md: 16px;
+      --radius-lg: 28px;
+      --radius-full: 9999px;
+
+      --shadow-soft: 0 2px 24px rgba(10, 31, 46, 0.06);
+      --shadow-card: 0 4px 32px rgba(10, 31, 46, 0.08);
+      --shadow-drop: 0 8px 40px rgba(10, 31, 46, 0.12);
+
+      --transition-smooth: 0.4s cubic-bezier(0.25, 0.1, 0.25, 1);
+      --transition-bounce: 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    /* =============================================
+       RESET & BASE
+       ============================================= */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      font-family: var(--font-body);
+      font-weight: 400;
+      font-size: 1rem;
+      line-height: 1.7;
+      color: var(--text-primary);
+      background-color: var(--pure-drop);
+      overflow-x: hidden;
+    }
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    /* Focus visible */
+    :focus-visible {
+      outline: 2px solid var(--clear-stream);
+      outline-offset: 3px;
+    }
+
+    /* =============================================
+       TYPOGRAPHY SCALE
+       ============================================= */
+    h1, h2, h3, h4 {
+      font-family: var(--font-display);
+      font-weight: 400;
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+    }
+
+    h1 {
+      font-size: clamp(3rem, 6vw, 5.5rem);
+      color: var(--deep-water);
+    }
+
+    h2 {
+      font-size: clamp(2rem, 4vw, 3.25rem);
+      color: var(--deep-water);
+    }
+
+    h3 {
+      font-size: clamp(1.25rem, 2.5vw, 1.75rem);
+      color: var(--deep-water);
+    }
+
+    .text-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--clear-stream);
+    }
+
+    .text-mono {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+    }
+
+    /* =============================================
+       LAYOUT UTILITIES
+       ============================================= */
+    .container {
+      width: 100%;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 clamp(1.25rem, 4vw, 3rem);
+    }
+
+    .section {
+      padding: clamp(4rem, 8vw, 8rem) 0;
+    }
+
+    .section-dark {
+      background-color: var(--deep-water);
+      color: var(--text-on-dark);
+    }
+
+    .section-dark h2,
+    .section-dark h3 {
+      color: var(--pure-drop);
+    }
+
+    .section-dark .text-eyebrow {
+      color: var(--light-ripple);
+    }
+
+    /* =============================================
+       WATER DROP SHAPE — Signature Element
+       ============================================= */
+    .water-drop {
+      position: relative;
+      width: 180px;
+      height: 210px;
+      background: linear-gradient(135deg, var(--clear-stream) 0%, var(--ocean-depth) 100%);
+      clip-path: polygon(50% 0%, 80% 40%, 80% 70%, 65% 90%, 50% 100%, 35% 90%, 20% 70%, 20% 40%);
+      animation: drop-float 6s ease-in-out infinite;
+    }
+
+    .water-drop::after {
+      content: '';
+      position: absolute;
+      top: 22%;
+      left: 28%;
+      width: 30%;
+      height: 20%;
+      background: rgba(255, 255, 255, 0.35);
+      border-radius: 50%;
+      transform: rotate(-25deg);
+    }
+
+    .water-drop-sm {
+      width: 48px;
+      height: 56px;
+      clip-path: polygon(50% 0%, 80% 40%, 80% 70%, 65% 90%, 50% 100%, 35% 90%, 20% 70%, 20% 40%);
+    }
+
+    @keyframes drop-float {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      25% { transform: translateY(-8px) rotate(1deg); }
+      75% { transform: translateY(-4px) rotate(-1deg); }
+    }
+
+    /* Water ripple ring */
+    .water-ripple {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 260px;
+      height: 260px;
+      border: 1px solid rgba(43, 165, 201, 0.2);
+      border-radius: 50%;
+      animation: ripple-expand 4s ease-out infinite;
+    }
+
+    .water-ripple:nth-child(2) {
+      animation-delay: 1.3s;
+      border-color: rgba(43, 165, 201, 0.12);
+    }
+
+    .water-ripple:nth-child(3) {
+      animation-delay: 2.6s;
+      border-color: rgba(43, 165, 201, 0.07);
+    }
+
+    @keyframes ripple-expand {
+      0% {
+        width: 100px;
+        height: 100px;
+        opacity: 0.6;
+      }
+      100% {
+        width: 380px;
+        height: 380px;
+        opacity: 0;
+      }
+    }
+
+    /* =============================================
+       NAVIGATION
+       ============================================= */
+    .nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      padding: 1.25rem 0;
+      transition: background var(--transition-smooth), padding var(--transition-smooth), box-shadow var(--transition-smooth);
+    }
+
+    .nav.scrolled {
+      background: rgba(245, 250, 254, 0.92);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      padding: 0.75rem 0;
+      box-shadow: 0 1px 0 rgba(10, 31, 46, 0.06);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 clamp(1.25rem, 4vw, 3rem);
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+      color: var(--deep-water);
+    }
+
+    .nav-brand .water-drop-sm {
+      background: linear-gradient(135deg, var(--clear-stream) 0%, var(--ocean-depth) 100%);
+    }
+
+    .nav-brand-text {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      letter-spacing: -0.01em;
+      color: var(--deep-water);
+      line-height: 1;
+    }
+
+    .nav-brand-text span {
+      display: block;
+      font-family: var(--font-body);
+      font-size: 0.6rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--clear-stream);
+      margin-top: 2px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      text-decoration: none;
+      transition: color var(--transition-smooth);
+      position: relative;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: var(--clear-stream);
+      transform: scaleX(0);
+      transition: transform var(--transition-smooth);
+      transform-origin: right;
+    }
+
+    .nav-links a:hover {
+      color: var(--ocean-depth);
+    }
+
+    .nav-links a:hover::after {
+      transform: scaleX(1);
+      transform-origin: left;
+    }
+
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.65rem 1.5rem;
+      background: var(--clear-stream);
+      color: #fff !important;
+      border-radius: var(--radius-full);
+      font-weight: 600;
+      font-size: 0.8rem;
+      letter-spacing: 0.02em;
+      transition: background var(--transition-smooth), transform var(--transition-smooth);
+      text-decoration: none;
+    }
+
+    .nav-cta::after {
+      display: none;
+    }
+
+    .nav-cta:hover {
+      background: var(--ocean-depth);
+      transform: translateY(-1px);
+      color: #fff !important;
+    }
+
+    /* Mobile menu toggle */
+    .nav-toggle {
+      display: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0.5rem;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .nav-toggle span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--deep-water);
+      transition: transform var(--transition-smooth), opacity var(--transition-smooth);
+    }
+
+    @media (max-width: 768px) {
+      .nav-links {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 280px;
+        height: 100vh;
+        background: var(--pure-drop);
+        flex-direction: column;
+        padding: 6rem 2rem 2rem;
+        gap: 1.5rem;
+        box-shadow: var(--shadow-card);
+        transition: right var(--transition-smooth);
+        align-items: flex-start;
+      }
+
+      .nav-links.open {
+        right: 0;
+      }
+
+      .nav-toggle {
+        display: flex;
+        z-index: 101;
+      }
+
+      .nav-cta {
+        margin-top: 0.5rem;
+      }
+    }
+
+    /* =============================================
+       HERO SECTION
+       ============================================= */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      padding-top: 6rem;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -30%;
+      right: -20%;
+      width: 80%;
+      height: 120%;
+      background: radial-gradient(ellipse at 70% 50%, rgba(43, 165, 201, 0.06) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(2rem, 6vw, 5rem);
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-content {
+      max-width: 560px;
+    }
+
+    .hero-content .text-eyebrow {
+      margin-bottom: 1.25rem;
+    }
+
+    .hero-content h1 {
+      margin-bottom: 1.5rem;
+      line-height: 1.05;
+    }
+
+    .hero-content h1 em {
+      font-style: italic;
+      color: var(--clear-stream);
+    }
+
+    .hero-content p {
+      font-size: 1.1rem;
+      color: var(--text-secondary);
+      margin-bottom: 2.5rem;
+      max-width: 440px;
+      line-height: 1.75;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.9rem 2rem;
+      background: var(--clear-stream);
+      color: #fff;
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      border-radius: var(--radius-full);
+      text-decoration: none;
+      transition: background var(--transition-smooth), transform var(--transition-smooth), box-shadow var(--transition-smooth);
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn-primary:hover {
+      background: var(--ocean-depth);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(14, 75, 110, 0.3);
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.85rem 2rem;
+      background: transparent;
+      color: var(--ocean-depth);
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+      border-radius: var(--radius-full);
+      border: 1.5px solid var(--ocean-depth);
+      text-decoration: none;
+      transition: all var(--transition-smooth);
+      cursor: pointer;
+    }
+
+    .btn-outline:hover {
+      background: var(--ocean-depth);
+      color: #fff;
+      transform: translateY(-2px);
+    }
+
+    .hero-visual {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      height: 500px;
+    }
+
+    .hero-visual .water-ripple { z-index: 0; }
+    .hero-visual .water-drop { z-index: 1; }
+
+    @media (max-width: 900px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .hero-content {
+        max-width: 100%;
+      }
+
+      .hero-content p {
+        max-width: 100%;
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .hero-actions {
+        justify-content: center;
+      }
+
+      .hero-visual {
+        height: 320px;
+        order: -1;
+      }
+
+      .hero-visual .water-drop {
+        width: 120px;
+        height: 140px;
+      }
+
+      .hero-visual .water-ripple {
+        width: 160px;
+        height: 160px;
+      }
+
+      @keyframes ripple-expand {
+        0% { width: 70px; height: 70px; opacity: 0.6; }
+        100% { width: 240px; height: 240px; opacity: 0; }
+      }
+    }
+
+    /* =============================================
+       STATS STRIP
+       ============================================= */
+    .stats-strip {
+      border-top: 1px solid rgba(10, 31, 46, 0.06);
+      border-bottom: 1px solid rgba(10, 31, 46, 0.06);
+      padding: 2.5rem 0;
+      background: #fff;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      text-align: center;
+    }
+
+    .stat-number {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 3.5vw, 2.75rem);
+      color: var(--ocean-depth);
+      line-height: 1;
+      margin-bottom: 0.35rem;
+    }
+
+    .stat-label {
+      font-family: var(--font-body);
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      font-weight: 400;
+    }
+
+    @media (max-width: 600px) {
+      .stats-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+      }
+    }
+
+    /* =============================================
+       SERVICES SECTION
+       ============================================= */
+    .services-header {
+      text-align: center;
+      max-width: 640px;
+      margin: 0 auto 4rem;
+    }
+
+    .services-header .text-eyebrow {
+      margin-bottom: 0.75rem;
+    }
+
+    .services-header h2 {
+      margin-bottom: 1rem;
+    }
+
+    .services-header p {
+      color: var(--text-secondary);
+      font-size: 1.05rem;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .service-card {
+      background: #fff;
+      border-radius: var(--radius-md);
+      padding: 2.25rem 2rem;
+      box-shadow: var(--shadow-soft);
+      border: 1px solid rgba(10, 31, 46, 0.04);
+      transition: transform var(--transition-smooth), box-shadow var(--transition-smooth);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .service-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--clear-stream), var(--light-ripple));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform var(--transition-smooth);
+    }
+
+    .service-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-drop);
+    }
+
+    .service-card:hover::before {
+      transform: scaleX(1);
+    }
+
+    .service-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: var(--radius-sm);
+      background: var(--mist);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.5rem;
+      font-size: 1.5rem;
+    }
+
+    .service-card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .service-card p {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      line-height: 1.7;
+    }
+
+    @media (max-width: 900px) {
+      .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .services-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* =============================================
+       ABOUT SECTION (Dark)
+       ============================================= */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(3rem, 8vw, 6rem);
+      align-items: center;
+    }
+
+    .about-content .text-eyebrow {
+      margin-bottom: 0.75rem;
+    }
+
+    .about-content h2 {
+      margin-bottom: 1.5rem;
+    }
+
+    .about-content p {
+      color: var(--text-muted-on-dark);
+      margin-bottom: 1.25rem;
+      font-size: 1rem;
+      line-height: 1.8;
+    }
+
+    .about-visual {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .about-drop {
+      width: 260px;
+      height: 300px;
+      background: linear-gradient(160deg, rgba(43, 165, 201, 0.3) 0%, rgba(14, 75, 110, 0.5) 100%);
+      clip-path: polygon(50% 0%, 80% 40%, 80% 70%, 65% 90%, 50% 100%, 35% 90%, 20% 70%, 20% 40%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-size: 3rem;
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    @media (max-width: 768px) {
+      .about-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .about-visual {
+        order: -1;
+      }
+
+      .about-drop {
+        width: 160px;
+        height: 185px;
+        font-size: 2rem;
+      }
+    }
+
+    /* =============================================
+       PRODUCTS SHOWCASE
+       ============================================= */
+    .products-scroll {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.25rem;
+    }
+
+    .product-card {
+      background: #fff;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-soft);
+      border: 1px solid rgba(10, 31, 46, 0.04);
+      transition: transform var(--transition-smooth), box-shadow var(--transition-smooth);
+    }
+
+    .product-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-card);
+    }
+
+    .product-image {
+      height: 180px;
+      background: var(--mist);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .product-image::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 40%;
+      background: linear-gradient(to top, rgba(255,255,255,0.4), transparent);
+    }
+
+    .product-info {
+      padding: 1.25rem 1.25rem 1.5rem;
+    }
+
+    .product-info h4 {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--text-primary);
+      margin-bottom: 0.35rem;
+    }
+
+    .product-info .product-desc {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      margin-bottom: 0.75rem;
+    }
+
+    .product-tag {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 500;
+      color: var(--mineral-gold);
+      background: rgba(201, 169, 110, 0.1);
+      padding: 0.25rem 0.65rem;
+      border-radius: var(--radius-full);
+    }
+
+    @media (max-width: 1000px) {
+      .products-scroll {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 500px) {
+      .products-scroll {
+        grid-template-columns: 1fr;
+        max-width: 360px;
+        margin: 0 auto;
+      }
+    }
+
+    /* =============================================
+       PROCESS / HOW IT WORKS
+       ============================================= */
+    .process-list {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+    }
+
+    .process-step {
+      text-align: center;
+      position: relative;
+    }
+
+    .process-step:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      top: 2.5rem;
+      right: -1rem;
+      width: calc(100% - 5rem);
+      height: 1px;
+      background: rgba(201, 169, 110, 0.3);
+    }
+
+    .process-number {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: var(--deep-water);
+      border: 2px solid var(--mineral-gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1.25rem;
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      color: var(--mineral-gold);
+    }
+
+    .process-step h4 {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--pure-drop);
+      margin-bottom: 0.5rem;
+    }
+
+    .process-step p {
+      font-size: 0.85rem;
+      color: var(--text-muted-on-dark);
+      line-height: 1.7;
+    }
+
+    @media (max-width: 768px) {
+      .process-list {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+      }
+
+      .process-step:not(:last-child)::after {
+        display: none;
+      }
+    }
+
+    /* =============================================
+       TESTIMONIAL / TRUST
+       ============================================= */
+    .trust-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+    }
+
+    .testimonial-card {
+      background: #fff;
+      border-radius: var(--radius-md);
+      padding: 2rem;
+      box-shadow: var(--shadow-soft);
+      border: 1px solid rgba(10, 31, 46, 0.04);
+    }
+
+    .testimonial-stars {
+      color: var(--mineral-gold);
+      font-size: 0.9rem;
+      letter-spacing: 2px;
+      margin-bottom: 1rem;
+    }
+
+    .testimonial-card p {
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+      line-height: 1.75;
+      font-style: italic;
+      margin-bottom: 1.25rem;
+    }
+
+    .testimonial-author {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.85rem;
+      color: var(--text-primary);
+    }
+
+    .testimonial-author span {
+      display: block;
+      font-weight: 400;
+      color: var(--text-secondary);
+      font-size: 0.78rem;
+      margin-top: 2px;
+    }
+
+    @media (max-width: 700px) {
+      .trust-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* =============================================
+       CONTACT / CTA SECTION
+       ============================================= */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: clamp(2rem, 6vw, 4rem);
+      align-items: center;
+    }
+
+    .contact-info .text-eyebrow {
+      margin-bottom: 0.75rem;
+    }
+
+    .contact-info h2 {
+      margin-bottom: 1rem;
+    }
+
+    .contact-info > p {
+      color: var(--text-secondary);
+      margin-bottom: 2rem;
+      font-size: 1.05rem;
+    }
+
+    .contact-details {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      padding: 1rem;
+      background: var(--mist);
+      border-radius: var(--radius-sm);
+      transition: background var(--transition-smooth);
+    }
+
+    .contact-item:hover {
+      background: #dcecf2;
+    }
+
+    .contact-icon {
+      flex-shrink: 0;
+      width: 40px;
+      height: 40px;
+      background: var(--clear-stream);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      color: #fff;
+    }
+
+    .contact-text strong {
+      display: block;
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.85rem;
+      color: var(--text-primary);
+      margin-bottom: 2px;
+    }
+
+    .contact-text span,
+    .contact-text a {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      text-decoration: none;
+    }
+
+    .contact-text a:hover {
+      color: var(--clear-stream);
+      text-decoration: underline;
+    }
+
+    .contact-map {
+      background: var(--mist);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      aspect-ratio: 4 / 3;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .contact-map iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .contact-map-fallback {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.75rem;
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      text-align: center;
+      padding: 2rem;
+    }
+
+    @media (max-width: 800px) {
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .contact-map {
+        aspect-ratio: 16 / 9;
+      }
+    }
+
+    /* =============================================
+       FOOTER
+       ============================================= */
+    .footer {
+      background: var(--deep-water);
+      color: var(--text-muted-on-dark);
+      padding: 2.5rem 0;
+      font-size: 0.85rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+    }
+
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .footer-brand .water-drop-sm {
+      width: 28px;
+      height: 33px;
+      background: linear-gradient(135deg, var(--clear-stream), var(--ocean-depth));
+    }
+
+    .footer-brand span {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      color: var(--pure-drop);
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 1.5rem;
+      list-style: none;
+    }
+
+    .footer-links a {
+      color: var(--text-muted-on-dark);
+      text-decoration: none;
+      transition: color var(--transition-smooth);
+    }
+
+    .footer-links a:hover {
+      color: var(--light-ripple);
+    }
+
+    .footer-credit {
+      color: var(--text-muted-on-dark);
+      opacity: 0.6;
+      font-size: 0.8rem;
+    }
+
+    @media (max-width: 600px) {
+      .footer-inner {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .footer-links {
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+    }
+
+    /* =============================================
+       SCROLL ANIMATIONS
+       ============================================= */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+
+    /* =============================================
+       WAVE DIVIDER
+       ============================================= */
+    .wave-divider {
+      position: relative;
+      height: 100px;
+      overflow: hidden;
+      background: #fff;
+    }
+
+    .wave-divider svg {
+      position: absolute;
+      bottom: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .wave-divider.flip svg {
+      transform: rotate(180deg);
+    }
+
+    .wave-divider.dark {
+      background: var(--deep-water);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="nav" id="navbar">
+    <div class="nav-inner">
+      <a href="#" class="nav-brand" aria-label="Waterglass Ana Sayfa">
+        <div class="water-drop-sm"></div>
+        <div class="nav-brand-text">
+          Waterglass
+          <span>Su Arıtma Sistemleri</span>
+        </div>
+      </a>
+
+      <button class="nav-toggle" id="navToggle" aria-label="Menüyü aç/kapat">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#hizmetler">Hizmetler</a></li>
+        <li><a href="#urunler">Ürünler</a></li>
+        <li><a href="#hakkimizda">Hakkımızda</a></li>
+        <li><a href="#iletisim" class="nav-cta">İletişime Geç</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <p class="text-eyebrow">Etimesgut, Ankara</p>
+        <h1>Suyun <em>saflığına</em> açılan kapı</h1>
+        <p>
+          Waterglass Su Arıtma Sistemleri olarak, evinize ve iş yerinize en saf suyu
+          getirmek için buradayız. Son teknoloji arıtma cihazlarımızla sağlığınızı koruyun.
+        </p>
+        <div class="hero-actions">
+          <a href="#iletisim" class="btn-primary">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            Hemen Ara
+          </a>
+          <a href="#hizmetler" class="btn-outline">Neler Sunuyoruz?</a>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="water-ripple"></div>
+        <div class="water-ripple"></div>
+        <div class="water-ripple"></div>
+        <div class="water-drop"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats Strip -->
+  <div class="stats-strip">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="reveal">
+          <div class="stat-number">10+</div>
+          <p class="stat-label">Yıllık Deneyim</p>
+        </div>
+        <div class="reveal reveal-delay-1">
+          <div class="stat-number">2.500+</div>
+          <p class="stat-label">Kurulum Yapılan Cihaz</p>
+        </div>
+        <div class="reveal reveal-delay-2">
+          <div class="stat-number">%98</div>
+          <p class="stat-label">Müşteri Memnuniyeti</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Services Section -->
+  <section class="section" id="hizmetler">
+    <div class="container">
+      <div class="services-header">
+        <p class="text-eyebrow">Hizmetlerimiz</p>
+        <h2>Her damlada fark yaratıyoruz</h2>
+        <p>Eviniz veya iş yeriniz için ihtiyacınız olan su arıtma çözümünü birlikte belirleyelim.</p>
+      </div>
+
+      <div class="services-grid">
+        <div class="service-card reveal">
+          <div class="service-icon">💧</div>
+          <h3>Ev Tipi Su Arıtma</h3>
+          <p>Mutfak tezgah altı ve tezgah üstü modellerimizle ailenize sürekli temiz içme suyu sağlayın. 5 aşamalı filtrasyon.</p>
+        </div>
+
+        <div class="service-card reveal reveal-delay-1">
+          <div class="service-icon">🏢</div>
+          <h3>Endüstriyel Çözümler</h3>
+          <p>İşletmeler için yüksek kapasiteli ters ozmoz sistemleri. Fabrika, otel ve restoranlara özel kurulum.</p>
+        </div>
+
+        <div class="service-card reveal reveal-delay-2">
+          <div class="service-icon">🔧</div>
+          <h3>Bakım & Servis</h3>
+          <p>Periyodik filtre değişimi, membran yenileme ve genel cihaz bakımı. Düzenli servis ile cihaz ömrünü uzatın.</p>
+        </div>
+
+        <div class="service-card reveal reveal-delay-1">
+          <div class="service-icon">🧪</div>
+          <h3>Su Analizi</h3>
+          <p>Ücretsiz su sertlik ve kalite testi. Şebeke suyunuzun durumunu analiz edip size en uygun sistemi önerelim.</p>
+        </div>
+
+        <div class="service-card reveal reveal-delay-2">
+          <div class="service-icon">📦</div>
+          <h3>Yedek Parça & Filtre</h3>
+          <p>Tüm markalara uygun orijinal filtre ve yedek parça temini. Sediment, karbon, membran filtre çeşitleri stokta.</p>
+        </div>
+
+        <div class="service-card reveal reveal-delay-3">
+          <div class="service-icon">🏠</div>
+          <h3>Ücretsiz Keşif</h3>
+          <p>Evinize veya iş yerinize gelip ihtiyacınızı belirliyor, size en uygun çözümü ücretsiz olarak sunuyoruz.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Products Section -->
+  <section class="section section-dark" id="urunler">
+    <div class="container">
+      <div class="services-header">
+        <p class="text-eyebrow">Ürünlerimiz</p>
+        <h2>Size özel arıtma cihazları</h2>
+        <p>İhtiyacınıza ve bütçenize en uygun su arıtma cihazını seçin. Tüm cihazlarımız 2 yıl garantilidir.</p>
+      </div>
+
+      <div class="products-scroll">
+        <div class="product-card reveal">
+          <div class="product-image">🫧</div>
+          <div class="product-info">
+            <h4>Tezgah Altı 5 Aşamalı</h4>
+            <p class="product-desc">Standart ev kullanımı için ideal. Sediment, GAC, CTO, membran ve post karbon filtre.</p>
+            <span class="product-tag">En Çok Tercih Edilen</span>
+          </div>
+        </div>
+
+        <div class="product-card reveal reveal-delay-1">
+          <div class="product-image">✨</div>
+          <div class="product-info">
+            <h4>Mineralli Su Arıtma</h4>
+            <p class="product-desc">Arıtma sonrası mineral takviyeli sistem. Suyunuz hem temiz hem de mineralli olsun.</p>
+            <span class="product-tag">Premium</span>
+          </div>
+        </div>
+
+        <div class="product-card reveal reveal-delay-2">
+          <div class="product-image">⚡</div>
+          <div class="product-info">
+            <h4>Ters Ozmoz Sistemi</h4>
+            <p class="product-desc">Endüstriyel ters ozmoz cihazları. Yüksek kapasiteli, düşük enerji tüketimli profesyonel çözüm.</p>
+            <span class="product-tag">Endüstriyel</span>
+          </div>
+        </div>
+
+        <div class="product-card reveal reveal-delay-3">
+          <div class="product-image">💎</div>
+          <div class="product-info">
+            <h4>Alkali Su Arıtma</h4>
+            <p class="product-desc">pH dengeli, antioksidan zengini alkali su üreten ileri teknoloji arıtma sistemi.</p>
+            <span class="product-tag">Yeni Nesil</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Process Section -->
+  <section class="section section-dark">
+    <div class="container">
+      <div class="services-header">
+        <p class="text-eyebrow">Nasıl Çalışır?</p>
+        <h2>3 adımda saf suya ulaşın</h2>
+        <p>Waterglass ile temiz suya kavuşmak sandığınızdan çok daha kolay.</p>
+      </div>
+
+      <div class="process-list">
+        <div class="process-step reveal">
+          <div class="process-number">1</div>
+          <h4>Ücretsiz Keşif ve Analiz</h4>
+          <p>Su tesisatınızı inceliyor, su sertlik testinizi yapıyor ve ihtiyacınıza en uygun sistemi belirliyoruz.</p>
+        </div>
+
+        <div class="process-step reveal reveal-delay-1">
+          <div class="process-number">2</div>
+          <h4>Profesyonel Kurulum</h4>
+          <p>Uzman ekibimiz seçtiğiniz arıtma sistemini hijyenik koşullarda kurar, devreye alır ve ilk kullanım eğitimini verir.</p>
+        </div>
+
+        <div class="process-step reveal reveal-delay-2">
+          <div class="process-number">3</div>
+          <h4>Periyodik Bakım Desteği</h4>
+          <p>6 ayda bir filtre değişimi için sizi arar, yıllık genel bakımınızı aksatmadan gerçekleştiririz.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section class="section" id="hakkimizda">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-content">
+          <p class="text-eyebrow">Hakkımızda</p>
+          <h2>Waterglass: Suya saygı, sağlığa değer</h2>
+          <p>
+            Waterglass Su Arıtma Sistemleri, Etimesgut'ta 10 yılı aşkın süredir su arıtma sektöründe
+            faaliyet göstermektedir. Temiz suya erişimin herkesin hakkı olduğuna inanıyor; ev ve
+            iş yerleri için en kaliteli arıtma çözümlerini sunuyoruz.
+          </p>
+          <p>
+            Adımız "su" ve "cam" kelimelerinden geliyor — suyun cam gibi berrak, şeffaf ve saf
+            olması gerektiğini simgeliyor. Her kurulumumuzda bu standardı korumak için çalışıyoruz.
+          </p>
+          <p>
+            Müşteri memnuniyetini ön planda tutarak, satış sonrası servis ve teknik destek
+            hizmetlerimizle her zaman yanınızdayız.
+          </p>
+        </div>
+        <div class="about-visual reveal">
+          <div class="water-ripple"></div>
+          <div class="water-ripple"></div>
+          <div class="water-ripple"></div>
+          <div class="about-drop">W</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="section" style="background: var(--mist);">
+    <div class="container">
+      <div class="services-header">
+        <p class="text-eyebrow">Müşteri Yorumları</p>
+        <h2>Güvenle tercih ediliyoruz</h2>
+      </div>
+
+      <div class="trust-grid">
+        <div class="testimonial-card reveal">
+          <div class="testimonial-stars">★★★★★</div>
+          <p>"Waterglass ekibi evimize gelip su analizi yaptı, ihtiyacımıza en uygun cihazı önerdi. Kurulum çok temiz ve profesyoneldi. Suyun tadındaki farkı hemen hissettik."</p>
+          <div class="testimonial-author">
+            Ayşe K.
+            <span>Etimesgut, Ankara</span>
+          </div>
+        </div>
+
+        <div class="testimonial-card reveal reveal-delay-1">
+          <div class="testimonial-stars">★★★★★</div>
+          <p>"İş yerimiz için endüstriyel ters ozmoz sistemi kurdurduk. Kurulumdan sonraki bakım hizmetleri de çok düzenli. Kesinlikle tavsiye ederim."</p>
+          <div class="testimonial-author">
+            Mehmet Y.
+            <span>Restoran İşletmecisi, Ankara</span>
+          </div>
+        </div>
+
+        <div class="testimonial-card reveal reveal-delay-2">
+          <div class="testimonial-stars">★★★★★</div>
+          <p>"6 ayda bir filtre değişimi için aramaları, her seferinde güler yüzlü hizmet. Su arıtma cihazımız 3 yıldır sorunsuz çalışıyor."</p>
+          <div class="testimonial-author">
+            Zeynep T.
+            <span>Eryaman, Ankara</span>
+          </div>
+        </div>
+
+        <div class="testimonial-card reveal reveal-delay-3">
+          <div class="testimonial-stars">★★★★★</div>
+          <p>"Fiyat-performans olarak piyasadaki en iyi seçenek. Kurulum öncesi detaylı bilgilendirme ve sonrasında düzenli takip için teşekkürler."</p>
+          <div class="testimonial-author">
+            Ahmet S.
+            <span>Elvankent, Ankara</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section class="section" id="iletisim">
+    <div class="container">
+      <div class="contact-grid">
+        <div class="contact-info">
+          <p class="text-eyebrow">Bize Ulaşın</p>
+          <h2>Saf suya bir adım kaldı</h2>
+          <p>Ücretsiz keşif ve su analizi için bizi arayın veya mağazamıza uğrayın.</p>
+
+          <div class="contact-details">
+            <div class="contact-item reveal">
+              <div class="contact-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              </div>
+              <div class="contact-text">
+                <strong>Adres</strong>
+                <span>İstasyon Mahallesi, Etimesgut, Ankara</span>
+              </div>
+            </div>
+
+            <div class="contact-item reveal reveal-delay-1">
+              <div class="contact-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              </div>
+              <div class="contact-text">
+                <strong>Telefon</strong>
+                <a href="tel:+905XXXXXXXXX">Bilgi için arayın</a>
+              </div>
+            </div>
+
+            <div class="contact-item reveal reveal-delay-2">
+              <div class="contact-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+              </div>
+              <div class="contact-text">
+                <strong>E-posta</strong>
+                <a href="mailto:info@waterglass.com.tr">info@waterglass.com.tr</a>
+              </div>
+            </div>
+
+            <div class="contact-item reveal reveal-delay-3">
+              <div class="contact-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              </div>
+              <div class="contact-text">
+                <strong>Çalışma Saatleri</strong>
+                <span>Hafta içi: 09:00 – 18:30 &nbsp;|&nbsp; Cumartesi: 10:00 – 16:00</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-map reveal reveal-delay-2">
+          <div class="contact-map-fallback">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--clear-stream)" stroke-width="1.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3" fill="var(--clear-stream)"/></svg>
+            <p>Waterglass Su Arıtma Sistemleri<br>İstasyon Mahallesi, Etimesgut, Ankara</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <div class="water-drop-sm"></div>
+          <span>Waterglass</span>
+        </div>
+        <ul class="footer-links">
+          <li><a href="#hizmetler">Hizmetler</a></li>
+          <li><a href="#urunler">Ürünler</a></li>
+          <li><a href="#hakkimizda">Hakkımızda</a></li>
+          <li><a href="#iletisim">İletişim</a></li>
+        </ul>
+        <p class="footer-credit">&copy; 2024 Waterglass Su Arıtma Sistemleri. Tüm hakları saklıdır.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // =============================================
+    // NAVIGATION SCROLL EFFECT
+    // =============================================
+    const navbar = document.getElementById('navbar');
+    const navToggle = document.getElementById('navToggle');
+    const navLinks = document.getElementById('navLinks');
+
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 60) {
+        navbar.classList.add('scrolled');
+      } else {
+        navbar.classList.remove('scrolled');
+      }
+    });
+
+    // Mobile menu toggle
+    navToggle.addEventListener('click', () => {
+      navLinks.classList.toggle('open');
+      const spans = navToggle.querySelectorAll('span');
+      if (navLinks.classList.contains('open')) {
+        spans[0].style.transform = 'rotate(45deg) translate(5px, 5px)';
+        spans[1].style.opacity = '0';
+        spans[2].style.transform = 'rotate(-45deg) translate(5px, -5px)';
+      } else {
+        spans[0].style.transform = '';
+        spans[1].style.opacity = '';
+        spans[2].style.transform = '';
+      }
+    });
+
+    // Close mobile menu on link click
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('open');
+        const spans = navToggle.querySelectorAll('span');
+        spans[0].style.transform = '';
+        spans[1].style.opacity = '';
+        spans[2].style.transform = '';
+      });
+    });
+
+    // =============================================
+    // SCROLL REVEAL ANIMATIONS
+    // =============================================
+    const revealElements = document.querySelectorAll('.reveal');
+
+    const revealOnScroll = () => {
+      const triggerBottom = window.innerHeight * 0.88;
+
+      revealElements.forEach(el => {
+        const elTop = el.getBoundingClientRect().top;
+        if (elTop < triggerBottom) {
+          el.classList.add('visible');
+        }
+      });
+    };
+
+    window.addEventListener('scroll', revealOnScroll);
+    window.addEventListener('load', revealOnScroll);
+
+    // =============================================
+    // SMOOTH SCROLL FOR SAFARI
+    // =============================================
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+  </script>
+</body>
+</html>
